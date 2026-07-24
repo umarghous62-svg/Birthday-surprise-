@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d6d,#ff758f,#ffb3c6);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.box{
+width:90%;
+max-width:500px;
+padding:25px;
+background:rgba(255,255,255,.15);
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+h1{
+margin-bottom:15px;
+font-size:38px;
+}
+
+p{
+font-size:22px;
+margin-bottom:20px;
+line-height:1.6;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff3366;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#cake,
+#wish,
+#question1,
+#question2,
+#question3,
+#love,
+#yesPage,
+#noPage{
+display:none;
+}
+
+.cake{
+font-size:120px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-15px);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="welcome" class="box">
+
+<h1>❤️ Welcome ❤️</h1>
+
+<p>
+A Special Birthday Surprise For
+<br><br>
+<b>Tabiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</b>
+</p>
+
+<button onclick="startPage()">
+Start Surprise 🎁
+</button>
+
+</div>
+
+<div id="cake" class="box">
+
+<div class="cake">🎂</div>
+
+<h1>Happy 18th Birthday</h1>
+
+<p>Press the button to cut the cake ❤️</p>
+
+<button onclick="cutCake()">
+🎂 Cut Cake
+</button>
+
+</div>
+
+<div id="wish" class="box">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<p>
+Enjoy your special day.<br>
+God bless you ❤️
+</p>
+
+<button onclick="next1()">
+Continue ❤️
+</button>
+
+</div>
+
+<script>
+
+function startPage(){
+
+document.getElementById("welcome").style.display="none";
+document.getElementById("cake").style.display="block";
+
+}
+
+function cutCake(){
+
+document.getElementById("cake").style.display="none";
+document.getElementById("wish").style.display="block";
+
+}
+
+function next1(){
+
+document.getElementById("wish").style.display="none";
+document.getElementById("question1").style.display="block";
+
+}
+
+</script>
+<div id="question1" class="box">
+
+<h1>😊 Question 1</h1>
+
+<p>Are you happy today? ❤️</p>
+
+<button onclick="next2()">Yes 😊</button>
+
+</div>
+
+<div id="question2" class="box">
+
+<h1>🎂 Question 2</h1>
+
+<p>Did you like your birthday surprise? 🎉</p>
+
+<button onclick="next3()">Yes ❤️</button>
+
+</div>
+
+<div id="question3" class="box">
+
+<h1>🎁 Question 3</h1>
+
+<p>Do you want your birthday gift? 🎁</p>
+
+<button onclick="openLove()">Yes 🎁</button>
+
+</div>
+
+<script>
+
+function next2(){
+
+document.getElementById("question1").style.display="none";
+document.getElementById("question2").style.display="block";
+
+}
+
+function next3(){
+
+document.getElementById("question2").style.display="none";
+document.getElementById("question3").style.display="block";
+
+}
+
+function openLove(){
+
+document.getElementById("question3").style.display="none";
+document.getElementById("love").style.display="block";
+
+}
+
+</script>
+<div id="love" class="box" style="display:none;">
+
+<h1>❤️ Final Question ❤️</h1>
+
+<p>Do You Love Me? 🥺</p>
+
+<button onclick="yesLove()">💖 YES</button>
+
+<br><br>
+
+<button id="noBtn" onmouseover="moveNo()">💔 NO</button>
+
+</div>
+
+<div id="yesPage" class="box" style="display:none;">
+
+<h1>🥰 I Love You Too ❤️</h1>
+
+<p>
+Happy 18th Birthday My Love 🎂<br><br>
+
+Enjoy your special day.<br>
+
+God bless you. ❤️<br><br>
+
+Forever & Always 💍💖
+</p>
+
+</div>
+
+<script>
+
+function yesLove(){
+
+document.getElementById("love").style.display="none";
+
+document.getElementById("yesPage").style.display="block";
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.style.position="fixed";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top="100vh";
+
+heart.style.fontSize="35px";
+
+heart.style.transition="5s linear";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.style.top="-100px";
+
+},100);
+
+setTimeout(function(){
+
+heart.remove();
+
+},5000);
+
+},300);
+
+}
+
+function moveNo(){
+
+let btn=document.getElementById("noBtn");
+
+btn.style.position="absolute";
+
+btn.style.left=Math.random()*80+"vw";
+
+btn.style.top=Math.random()*80+"vh";
+
+}
+setInterval(function(){
+
+let b=document.createElement("div");
+
+b.innerHTML="🎈";
+
+b.style.position="fixed";
+b.style.left=Math.random()*100+"vw";
+b.style.bottom="-50px";
+b.style.fontSize="40px";
+
+document.body.appendChild(b);
+
+let y=-50;
+
+let move=setInterval(function(){
+
+y+=5;
+
+b.style.bottom=y+"px";
+
+if(y>window.innerHeight+50){
+
+clearInterval(move);
+
+b.remove();
+
+}
+
+},30);
+
+},500);
+
+</script>
+
+</body>
+
+</html>
+
+
